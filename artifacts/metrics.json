@@ -1,0 +1,592 @@
+{
+  "dataset_meta": {
+    "source_file": "ecb.CES_data_2025_monthly.en.csv",
+    "round_code": 72,
+    "round_label": "Grudzień 2025",
+    "raw_rows_2025": 247347,
+    "raw_cols_2025": 147,
+    "dec_rows_before_zscore": 20286,
+    "z_threshold": 5,
+    "rows_removed_outliers": 180,
+    "outliers_pct": 0.89,
+    "clean_rows": 20106,
+    "n_countries": 11,
+    "countries": [
+      "AT",
+      "BE",
+      "DE",
+      "EL",
+      "ES",
+      "FI",
+      "FR",
+      "IE",
+      "IT",
+      "NL",
+      "PT"
+    ],
+    "illiquid_count_raw": 5191,
+    "illiquid_rate_raw": 0.2559,
+    "illiquid_count_clean": 5096,
+    "illiquid_rate_clean": 0.2535,
+    "train_rows": 16084,
+    "test_rows": 4022,
+    "train_illiquid_count": 4077,
+    "train_illiquid_rate": 0.2535,
+    "test_illiquid_count": 1019,
+    "test_illiquid_rate": 0.2534,
+    "before_zscore_stats": {
+      "c1020": {
+        "min": -100.0,
+        "median": 3.5,
+        "mean": 6.9,
+        "std": 10.84,
+        "max": 100.0
+      },
+      "c1120": {
+        "min": -100.0,
+        "median": 3.0,
+        "mean": 5.2,
+        "std": 9.17,
+        "max": 100.0
+      }
+    },
+    "after_zscore_stats": {
+      "c1020": {
+        "min": -45.2,
+        "median": 3.5,
+        "mean": 6.39,
+        "std": 8.61,
+        "max": 60.9
+      },
+      "c1120": {
+        "min": -40.0,
+        "median": 3.0,
+        "mean": 4.77,
+        "std": 6.78,
+        "max": 50.9
+      }
+    }
+  },
+  "feature_schema": {
+    "features": [
+      "a0020",
+      "a1010_age_prec",
+      "b7040_quintile",
+      "emp_status",
+      "c3010",
+      "c3110",
+      "c3210",
+      "c1010",
+      "c1020",
+      "c1110",
+      "c1120",
+      "c6010",
+      "c6110",
+      "c4010"
+    ],
+    "num_cols": [
+      "a1010_age_prec",
+      "b7040_quintile",
+      "c3010",
+      "c3110",
+      "c1020",
+      "c1120"
+    ],
+    "cat_cols": [
+      "a0020",
+      "emp_status",
+      "c1010",
+      "c1110",
+      "c3210",
+      "c6010",
+      "c6110",
+      "c4010"
+    ],
+    "cluster_cols": [
+      "a1010_age_prec",
+      "b7040_quintile",
+      "c3010",
+      "c3110",
+      "c3210",
+      "c1010",
+      "c1020",
+      "c1110",
+      "c1120",
+      "c6010",
+      "c6110",
+      "c4010"
+    ]
+  },
+  "models_summary": [
+    {
+      "model": "Regresja Logistyczna",
+      "proba_col": "proba_lr",
+      "cv_auc_mean": 0.7652,
+      "cv_auc_std": 0.0052,
+      "test_auc": 0.7799,
+      "accuracy": 0.7822,
+      "precision": 0.6462,
+      "recall": 0.3101,
+      "f1": 0.4191,
+      "best_params": {
+        "C": 0.1,
+        "penalty": "l1"
+      }
+    },
+    {
+      "model": "Las Losowy",
+      "proba_col": "proba_rf",
+      "cv_auc_mean": 0.7812,
+      "cv_auc_std": 0.007,
+      "test_auc": 0.7924,
+      "accuracy": 0.777,
+      "precision": 0.6713,
+      "recall": 0.2345,
+      "f1": 0.3476,
+      "best_params": {
+        "max_depth": 10,
+        "max_features": "sqrt",
+        "n_estimators": 200
+      }
+    },
+    {
+      "model": "XGBoost",
+      "proba_col": "proba_xgb",
+      "cv_auc_mean": 0.7864,
+      "cv_auc_std": 0.0048,
+      "test_auc": 0.7972,
+      "accuracy": 0.7914,
+      "precision": 0.6642,
+      "recall": 0.3572,
+      "f1": 0.4646,
+      "best_params": {
+        "colsample_bytree": 0.6374,
+        "learning_rate": 0.0675,
+        "max_depth": 4,
+        "n_estimators": 200,
+        "reg_lambda": 8.7786,
+        "subsample": 0.9245
+      }
+    }
+  ],
+  "winner_model": "XGBoost",
+  "best_tree_model": "XGBoost",
+  "rf_heatmap": {
+    "best_n_estimators": 200,
+    "max_depth_labels": [
+      "10",
+      "20",
+      "None"
+    ],
+    "max_features_labels": [
+      "sqrt",
+      "0.3",
+      "0.5"
+    ],
+    "z_matrix": [
+      [
+        0.7812,
+        0.7807,
+        0.7795
+      ],
+      [
+        0.7766,
+        0.7735,
+        0.7713
+      ],
+      [
+        0.7696,
+        0.7687,
+        0.7641
+      ]
+    ]
+  },
+  "elbow": {
+    "k_values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "inertias": [
+      201439.54,
+      184405.11,
+      169568.86,
+      159948.84,
+      152854.25,
+      147761.35,
+      143134.65
+    ],
+    "selected_k": 4
+  },
+  "feature_importances": [
+    {
+      "feature": "b7040_quintile",
+      "importance": 0.1182
+    },
+    {
+      "feature": "c3010",
+      "importance": 0.1133
+    },
+    {
+      "feature": "a0020_EL",
+      "importance": 0.0505
+    },
+    {
+      "feature": "emp_status_3",
+      "importance": 0.0429
+    },
+    {
+      "feature": "c1110_1",
+      "importance": 0.0356
+    },
+    {
+      "feature": "c6010_1",
+      "importance": 0.033
+    },
+    {
+      "feature": "a0020_FI",
+      "importance": 0.0325
+    },
+    {
+      "feature": "c4010_1",
+      "importance": 0.0323
+    },
+    {
+      "feature": "emp_status_2",
+      "importance": 0.0303
+    },
+    {
+      "feature": "a1010_age_prec",
+      "importance": 0.0259
+    },
+    {
+      "feature": "c6110_1",
+      "importance": 0.0228
+    },
+    {
+      "feature": "a0020_IE",
+      "importance": 0.0215
+    },
+    {
+      "feature": "c6010_-2",
+      "importance": 0.0202
+    },
+    {
+      "feature": "c6110_-2",
+      "importance": 0.0198
+    },
+    {
+      "feature": "c6010_2",
+      "importance": 0.0196
+    }
+  ],
+  "feature_importances_by_model": {
+    "XGBoost": {
+      "metric_label": "Średni zysk (gain)",
+      "signed": false,
+      "items": [
+        {
+          "feature": "b7040_quintile",
+          "importance": 0.1182
+        },
+        {
+          "feature": "c3010",
+          "importance": 0.1133
+        },
+        {
+          "feature": "a0020_EL",
+          "importance": 0.0505
+        },
+        {
+          "feature": "emp_status_3",
+          "importance": 0.0429
+        },
+        {
+          "feature": "c1110_1",
+          "importance": 0.0356
+        },
+        {
+          "feature": "c6010_1",
+          "importance": 0.033
+        },
+        {
+          "feature": "a0020_FI",
+          "importance": 0.0325
+        },
+        {
+          "feature": "c4010_1",
+          "importance": 0.0323
+        },
+        {
+          "feature": "emp_status_2",
+          "importance": 0.0303
+        },
+        {
+          "feature": "a1010_age_prec",
+          "importance": 0.0259
+        },
+        {
+          "feature": "c6110_1",
+          "importance": 0.0228
+        },
+        {
+          "feature": "a0020_IE",
+          "importance": 0.0215
+        },
+        {
+          "feature": "c6010_-2",
+          "importance": 0.0202
+        },
+        {
+          "feature": "c6110_-2",
+          "importance": 0.0198
+        },
+        {
+          "feature": "c6010_2",
+          "importance": 0.0196
+        }
+      ]
+    },
+    "Las Losowy": {
+      "metric_label": "Średni spadek nieczystości (Gini)",
+      "signed": false,
+      "items": [
+        {
+          "feature": "c3010",
+          "importance": 0.1563
+        },
+        {
+          "feature": "b7040_quintile",
+          "importance": 0.1474
+        },
+        {
+          "feature": "c1020",
+          "importance": 0.0776
+        },
+        {
+          "feature": "c1120",
+          "importance": 0.0775
+        },
+        {
+          "feature": "c3110",
+          "importance": 0.0636
+        },
+        {
+          "feature": "a1010_age_prec",
+          "importance": 0.035
+        },
+        {
+          "feature": "a0020_EL",
+          "importance": 0.0279
+        },
+        {
+          "feature": "emp_status_2",
+          "importance": 0.0237
+        },
+        {
+          "feature": "c1110_1",
+          "importance": 0.0217
+        },
+        {
+          "feature": "c4010_1",
+          "importance": 0.0191
+        },
+        {
+          "feature": "c6010_1",
+          "importance": 0.0169
+        },
+        {
+          "feature": "c6010_2",
+          "importance": 0.0165
+        },
+        {
+          "feature": "c1010_1",
+          "importance": 0.015
+        },
+        {
+          "feature": "a0020_FI",
+          "importance": 0.0142
+        },
+        {
+          "feature": "c1110_2",
+          "importance": 0.0141
+        }
+      ]
+    },
+    "Regresja Logistyczna": {
+      "metric_label": "Współczynnik β (log-odds, cechy standaryzowane)",
+      "signed": true,
+      "items": [
+        {
+          "feature": "a0020_EL",
+          "importance": 0.8481,
+          "abs_importance": 0.8481
+        },
+        {
+          "feature": "a0020_FI",
+          "importance": 0.8185,
+          "abs_importance": 0.8185
+        },
+        {
+          "feature": "emp_status_3",
+          "importance": -0.5299,
+          "abs_importance": 0.5299
+        },
+        {
+          "feature": "b7040_quintile",
+          "importance": -0.5294,
+          "abs_importance": 0.5294
+        },
+        {
+          "feature": "a0020_PT",
+          "importance": 0.5251,
+          "abs_importance": 0.5251
+        },
+        {
+          "feature": "c4010_1",
+          "importance": -0.4043,
+          "abs_importance": 0.4043
+        },
+        {
+          "feature": "c6010_0",
+          "importance": -0.3744,
+          "abs_importance": 0.3744
+        },
+        {
+          "feature": "c3010",
+          "importance": -0.3573,
+          "abs_importance": 0.3573
+        },
+        {
+          "feature": "c1010_-2",
+          "importance": 0.3334,
+          "abs_importance": 0.3334
+        },
+        {
+          "feature": "c6010_1",
+          "importance": -0.3269,
+          "abs_importance": 0.3269
+        },
+        {
+          "feature": "a0020_FR",
+          "importance": 0.2915,
+          "abs_importance": 0.2915
+        },
+        {
+          "feature": "emp_status_1",
+          "importance": -0.2756,
+          "abs_importance": 0.2756
+        },
+        {
+          "feature": "a0020_AT",
+          "importance": -0.2154,
+          "abs_importance": 0.2154
+        },
+        {
+          "feature": "a0020_NL",
+          "importance": -0.1905,
+          "abs_importance": 0.1905
+        },
+        {
+          "feature": "c1110_1",
+          "importance": -0.182,
+          "abs_importance": 0.182
+        }
+      ]
+    }
+  },
+  "clusters": {
+    "1": {
+      "cluster_id": 1,
+      "name": "Zamożni i stabilni optymiści",
+      "description": "Najwyższe dochody, bardzo dobra ocena własnej sytuacji finansowej, pozytywne oczekiwania dochodowe i gospodarcze oraz zakotwiczona inflacja.",
+      "count": 8429,
+      "share_pct": 41.9,
+      "illiquid_pct": 14.5,
+      "means": {
+        "a1010_age_prec": 2.33,
+        "b7040_quintile": 3.52,
+        "c3010": 3.16,
+        "c3110": 3.29,
+        "c3210": 0.73,
+        "c1010": 1.35,
+        "c1020": 4.93,
+        "c1110": 1.12,
+        "c1120": 3.49,
+        "c6010": 0.91,
+        "c6110": 0.74,
+        "c4010": 0.29
+      }
+    },
+    "0": {
+      "cluster_id": 0,
+      "name": "Młodsi oszczędzający o niskiej percepcji inflacji",
+      "description": "Najmłodsza grupa z umiarkowanymi dochodami, neutralną oceną finansów, najniższą postrzeganą/oczekiwaną inflacją oraz lekko malejącymi wydatkami.",
+      "count": 4541,
+      "share_pct": 22.6,
+      "illiquid_pct": 28.4,
+      "means": {
+        "a1010_age_prec": 1.93,
+        "b7040_quintile": 2.71,
+        "c3010": 2.84,
+        "c3110": 2.92,
+        "c3210": 0.05,
+        "c1010": 0.45,
+        "c1020": 1.72,
+        "c1110": 0.34,
+        "c1120": 1.02,
+        "c6010": -0.14,
+        "c6110": -0.18,
+        "c4010": -0.17
+      }
+    },
+    "3": {
+      "cluster_id": 3,
+      "name": "Pesymiści finansowi i gospodarczy",
+      "description": "Najstarszy segment o najsłabszych ocenach sytuacji finansowej i perspektyw gospodarczych, ujemnych oczekiwaniach dochodowych oraz rosnących wydatkach.",
+      "count": 5590,
+      "share_pct": 27.8,
+      "illiquid_pct": 33.1,
+      "means": {
+        "a1010_age_prec": 2.53,
+        "b7040_quintile": 2.78,
+        "c3010": 1.98,
+        "c3110": 2.0,
+        "c3210": -0.31,
+        "c1010": 1.68,
+        "c1020": 6.39,
+        "c1110": 1.49,
+        "c1120": 5.0,
+        "c6010": 1.28,
+        "c6110": 1.09,
+        "c4010": -0.5
+      }
+    },
+    "2": {
+      "cluster_id": 2,
+      "name": "Gospodarstwa pod silną presją inflacyjną",
+      "description": "Najniższe średnie dochody, pogorszona sytuacja finansowa, rosnące wydatki oraz skrajnie wysokie postrzeganie i oczekiwania inflacyjne.",
+      "count": 1546,
+      "share_pct": 7.7,
+      "illiquid_pct": 47.4,
+      "means": {
+        "a1010_age_prec": 2.17,
+        "b7040_quintile": 2.58,
+        "c3010": 2.07,
+        "c3110": 2.28,
+        "c3210": 0.08,
+        "c1010": 1.94,
+        "c1020": 28.02,
+        "c1110": 1.75,
+        "c1120": 21.89,
+        "c6010": 1.21,
+        "c6110": 0.97,
+        "c4010": -0.28
+      }
+    }
+  }
+}
