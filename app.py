@@ -686,11 +686,90 @@ st.markdown(
         transform: translateY(-1px);
     }
 
+    /* Wymuszenie czytelnych kolorów tekstu i widgetów (odporność na Dark Mode przeglądarki) */
+    [data-testid="stWidgetLabel"],
+    [data-testid="stWidgetLabel"] p,
+    [data-testid="stWidgetLabel"] label,
+    div[data-testid="stRadio"] label,
+    div[data-testid="stRadio"] label p,
+    div[data-testid="stCheckbox"] label p,
+    div[data-testid="stCaptionContainer"],
+    div[data-testid="stCaptionContainer"] p,
+    div[data-testid="stMarkdownContainer"] p,
+    div[data-testid="stMarkdownContainer"] li {
+        color: var(--text) !important;
+    }
+
+    div[data-testid="stCaptionContainer"],
+    div[data-testid="stCaptionContainer"] p {
+        color: var(--muted) !important;
+    }
+
+    /* Jasne, redakcyjne pola Selectbox / Multiselect (niezależnie od trybu ciemnego systemu) */
+    div[data-baseweb="select"] > div {
+        background-color: var(--ivory) !important;
+        border: 1px solid var(--rule) !important;
+        color: var(--text) !important;
+    }
+
+    div[data-baseweb="select"] span,
+    div[data-baseweb="select"] input {
+        color: var(--text) !important;
+    }
+
+    div[data-baseweb="select"] svg {
+        fill: var(--ink) !important;
+    }
+
+    /* Eleganckie pigułki krajów w multiselect (granat EBC zamiast jaskrawej czerwieni) */
+    span[data-baseweb="tag"] {
+        background-color: var(--ink) !important;
+        color: var(--ivory) !important;
+        border-radius: 2px !important;
+    }
+
+    span[data-baseweb="tag"] span,
+    span[data-baseweb="tag"] svg {
+        color: var(--ivory) !important;
+        fill: var(--ivory) !important;
+    }
+
+    /* Menu rozwijane selectboxa */
+    ul[data-baseweb="menu"],
+    div[data-baseweb="popover"] > div {
+        background-color: var(--ivory) !important;
+        color: var(--text) !important;
+        border: 1px solid var(--rule) !important;
+    }
+
+    ul[data-baseweb="menu"] li {
+        color: var(--text) !important;
+    }
+
+    ul[data-baseweb="menu"] li:hover {
+        background-color: #EFE9DE !important;
+    }
+
+    /* Wartości suwaków */
+    div[data-testid="stSlider"] [data-testid="stTickBarMin"],
+    div[data-testid="stSlider"] [data-testid="stTickBarMax"],
+    div[data-testid="stSliderThumbValue"] {
+        color: var(--ink) !important;
+        font-family: 'JetBrains Mono', monospace !important;
+    }
+
     /* Expander w estetyce papierowej */
     details[data-testid="stExpander"] {
         background: var(--ivory);
         border: 1px solid var(--rule);
         border-radius: 3px;
+        color: var(--text) !important;
+    }
+
+    details[data-testid="stExpander"] summary,
+    details[data-testid="stExpander"] summary p {
+        color: var(--ink) !important;
+        font-weight: 600;
     }
 
     hr {
@@ -718,8 +797,9 @@ def fmt_num(val: float, decimals: int = 4) -> str:
 
 
 def style_plotly(fig: go.Figure, height: int | None = None, top_margin: int = 66) -> go.Figure:
-    """Spójny, redakcyjny styl wykresów Plotly (czyste tło, szeryfowy tytuł, bez zbędnych siatek)."""
+    """Spójny, redakcyjny styl wykresów Plotly (w pełni odporny na Dark Mode)."""
     fig.update_layout(
+        template="plotly_white",
         plot_bgcolor="rgba(0,0,0,0)",
         paper_bgcolor="rgba(0,0,0,0)",
         font=dict(family="Plus Jakarta Sans, sans-serif", color=INK_TEXT, size=12),
@@ -730,12 +810,23 @@ def style_plotly(fig: go.Figure, height: int | None = None, top_margin: int = 66
             y=0.96,
             yanchor="top",
         ),
+        legend=dict(
+            font=dict(family="Plus Jakarta Sans, sans-serif", size=12, color=INK_TEXT),
+        ),
         margin=dict(l=14, r=32, t=top_margin, b=28),
         hoverlabel=dict(
             bgcolor=IVORY_CARD,
             bordercolor=INK_NAVY,
             font=dict(family="Plus Jakarta Sans, sans-serif", size=12, color=INK_TEXT),
         ),
+    )
+    fig.update_xaxes(
+        tickfont=dict(color=INK_TEXT, size=11),
+        title_font=dict(color=INK_TEXT, size=12),
+    )
+    fig.update_yaxes(
+        tickfont=dict(color=INK_TEXT, size=11),
+        title_font=dict(color=INK_TEXT, size=12),
     )
     if height is not None:
         fig.update_layout(height=height)
@@ -1020,9 +1111,15 @@ if active_section == "overview":
                 lataxis_range=[34.5, 70.5],
             )
             fig_map.update_coloraxes(
-                colorbar=dict(title="Odsetek (%)", thickness=12, len=0.72, outlinewidth=0)
+                colorbar=dict(
+                    title=dict(text="Odsetek (%)", font=dict(color=INK_TEXT)),
+                    tickfont=dict(color=INK_TEXT),
+                    thickness=12,
+                    len=0.72,
+                    outlinewidth=0,
+                )
             )
-            st.plotly_chart(style_plotly(fig_map, height=460), width="stretch")
+            st.plotly_chart(style_plotly(fig_map, height=460), width="stretch", theme=None)
 
     with col_rank:
         with st.container(border=True):
@@ -1072,7 +1169,7 @@ if active_section == "overview":
                 xaxis=dict(range=[0, 64], showgrid=True, gridcolor=GRID_COLOR, zeroline=False),
                 yaxis=dict(showgrid=False),
             )
-            st.plotly_chart(style_plotly(fig_rank, height=460, top_margin=72), width="stretch")
+            st.plotly_chart(style_plotly(fig_rank, height=460, top_margin=72), width="stretch", theme=None)
 
     with st.expander("Proces czyszczenia danych, filtracja Z-score i słownik 14 cech", expanded=False):
         c1, c2 = st.columns([1.15, 1.0], gap="large")
@@ -1251,7 +1348,7 @@ elif active_section == "eda":
                     ),
                     yaxis=dict(showgrid=False),
                 )
-                st.plotly_chart(style_plotly(fig_cat, height=440, top_margin=72), width="stretch")
+                st.plotly_chart(style_plotly(fig_cat, height=440, top_margin=72), width="stretch", theme=None)
 
         with col_eda_right:
             with st.container(border=True):
@@ -1293,7 +1390,7 @@ elif active_section == "eda":
                         title_text="",
                     ),
                 )
-                st.plotly_chart(style_plotly(fig_hist, height=355, top_margin=82), width="stretch")
+                st.plotly_chart(style_plotly(fig_hist, height=355, top_margin=82), width="stretch", theme=None)
 
                 stats_tbl = (
                     hist_df.groupby("Klasa")[infl_col]
@@ -1444,7 +1541,7 @@ elif active_section == "clusters":
                 yaxis=dict(showgrid=False),
                 bargap=0.32,
             )
-            st.plotly_chart(style_plotly(fig_cl, height=405, top_margin=76), width="stretch")
+            st.plotly_chart(style_plotly(fig_cl, height=405, top_margin=76), width="stretch", theme=None)
 
     with col_elbow:
         with st.container(border=True):
@@ -1494,7 +1591,7 @@ elif active_section == "clusters":
                     borderwidth=1,
                 ),
             )
-            st.plotly_chart(style_plotly(fig_elbow, height=405, top_margin=70), width="stretch")
+            st.plotly_chart(style_plotly(fig_elbow, height=405, top_margin=70), width="stretch", theme=None)
 
     st.markdown('<div class="ed-subhead" style="margin-top:0.8rem;">Tabela profili klastrów (średnie wartości 12 cech)</div>', unsafe_allow_html=True)
     prof_rows = []
@@ -1584,7 +1681,7 @@ elif active_section == "models":
                     borderwidth=1,
                 ),
             )
-            st.plotly_chart(style_plotly(fig_roc, height=430), width="stretch")
+            st.plotly_chart(style_plotly(fig_roc, height=430), width="stretch", theme=None)
 
     with col_tbl:
         with st.container(border=True):
@@ -1641,7 +1738,7 @@ elif active_section == "models":
                     xaxis_title="max_features",
                     yaxis_title="max_depth",
                 )
-                st.plotly_chart(style_plotly(fig_hm, height=290), width="stretch")
+                st.plotly_chart(style_plotly(fig_hm, height=290), width="stretch", theme=None)
 
     st.divider()
     st.markdown('<div class="ed-kicker">Analiza decyzyjna · Kalibracja progu odcięcia</div>', unsafe_allow_html=True)
@@ -1727,7 +1824,7 @@ elif active_section == "models":
                 xaxis_title="Klasa przewidywana",
                 yaxis_title="Klasa rzeczywista",
             )
-            st.plotly_chart(style_plotly(fig_cm, height=340), width="stretch")
+            st.plotly_chart(style_plotly(fig_cm, height=340), width="stretch", theme=None)
 
     with col_cm_text:
         cutoff_str = f"{cutoff:.2f}".replace(".", ",")
@@ -1808,7 +1905,7 @@ elif active_section == "models":
                 ),
                 yaxis=dict(showgrid=False),
             )
-            st.plotly_chart(style_plotly(fig_imp, height=500), width="stretch")
+            st.plotly_chart(style_plotly(fig_imp, height=500), width="stretch", theme=None)
             st.caption(
                 "Czerwone słupki (β > 0) zwiększają szanse braku płynności; "
                 "zielone słupki (β < 0) działają ochronnie i obniżają ryzyko braku płynności."
@@ -1845,7 +1942,7 @@ elif active_section == "models":
                 ),
                 yaxis=dict(showgrid=False),
             )
-            st.plotly_chart(style_plotly(fig_imp, height=490), width="stretch")
+            st.plotly_chart(style_plotly(fig_imp, height=490), width="stretch", theme=None)
 
     with st.expander("Podsumowanie i wnioski z projektu", expanded=False):
         st.markdown(
@@ -2092,7 +2189,7 @@ elif active_section == "sim":
                     },
                 )
             )
-            st.plotly_chart(style_plotly(fig_gauge, height=320), width="stretch")
+            st.plotly_chart(style_plotly(fig_gauge, height=320), width="stretch", theme=None)
 
     with res_col_info:
         is_risk = prob_illiquid >= sim_threshold
